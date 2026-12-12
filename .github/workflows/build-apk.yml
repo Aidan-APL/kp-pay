@@ -7,6 +7,9 @@ on:
       - "android/**"
       - ".github/workflows/build-apk.yml"
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -46,3 +49,19 @@ jobs:
         with:
           name: KPPay-apk
           path: android/KPPay.apk
+
+      # Signed builds from main are published as a public download:
+      # https://github.com/Aidan-APL/kp-pay/releases/download/android-latest/KPPay.apk
+      - name: Publish the download
+        if: env.KPPAY_KEYSTORE != '' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: KP Pay for Android
+          make_latest: true
+          body: |
+            The latest KP Pay for Android.
+
+            Download **KPPay.apk** below and open it on your Android phone. If asked, allow
+            "Install unknown apps". New versions install over the old one and keep your data.
+          files: android/KPPay.apk

@@ -2,7 +2,7 @@
 
 **Website:** https://aidan-apl.github.io/kp-pay/
 
-An iPhone app that shows your take-home salary, your outgoing payments
+An iPhone and Android app that shows your take-home salary, your outgoing payments
 (Bills, Food, Personal, Other) and how much you have left over until payday.
 
 Built with SwiftUI. Needs iOS 17 or later. Everything is saved on the phone only.
@@ -35,6 +35,18 @@ You need a Mac with Xcode (free from the Mac App Store) and a USB cable.
   Run in Xcode again to renew it. Your data is kept.
   With a paid Apple Developer Program membership it lasts a year.
 - Uninstalling the app deletes its data.
+
+## Android
+
+There's also an Android version (Android 8 or later) in the `android` folder.
+
+- **Download:** https://github.com/Aidan-APL/kp-pay/releases/download/android-latest/KPPay.apk
+  Open it on your Android phone and allow "Install unknown apps" if asked.
+- New versions install over the old one and keep your data, because every
+  build is signed with the same KP Pay key (stored as the repository secrets
+  `KPPAY_KEYSTORE_BASE64` and `KPPAY_KEYSTORE_PASSWORD`).
+- GitHub builds a new APK and updates the download whenever the Android code
+  changes (Actions › Build APK).
 
 ## Using it
 
