@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="18.00" android:translateY="18.00" android:scaleX="0.72" android:scaleY="0.72">
+        <group android:pivotX="50" android:pivotY="50" android:rotation="10">
+            <path android:fillColor="#D9932E" android:pathData="M14,53 C10,33 28,16 51,15 C74,14 90,29 88,50 C86,71 70,86 48,87 C27,88 17,73 14,53 Z"/>
+            <path android:fillColor="#F6C65B" android:pathData="M16,50 C13,32 30,17 51,16 C72,15 87,30 85,48 C83,68 69,82 48,83 C29,84 19,68 16,50 Z"/>
+            <path android:strokeColor="#FCE0A0" android:strokeWidth="3.5" android:strokeLineCap="round" android:pathData="M24,34 Q36,28 48,34 T70,33"/>
+            <path android:strokeColor="#E5A940" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M24,70 Q37,64 50,70 T74,68"/>
+            <path android:fillColor="#DC9A35" android:pathData="M21,47 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0 Z"/>
+            <path android:fillColor="#DC9A35" android:pathData="M64.2,66 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 Z"/>
+        </group>
+        <path android:fillColor="#13392B" android:pathData="M71,24 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0 Z"/>
+        <path android:fillColor="#13392B" android:pathData="M78,38 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0 Z"/>
+        <path android:fillColor="#13392B" android:pathData="M62,14 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0 Z"/>
+        <path android:fillColor="#7A4B0E" android:pathData="M31.677734375 60.0H35.814453125V55.3125L38.041015625 52.79296875L42.599609375 60.0H47.462890625L40.888671875 50.07421875L47.216796875 42.5390625H42.248046875L38.357421875 47.30859375C37.185546875 48.7734375 36.423828125 49.8515625 35.744140625 51.046875L35.814453125 46.828125V42.5390625H31.677734375Z M49.396484375 60.0H53.533203125V54.55078125H56.427734375C60.435546875 54.55078125 62.908203125 52.171875 62.908203125 48.57421875C62.908203125 45.0 60.482421875 42.5390625 56.544921875 42.5390625H49.396484375ZM53.533203125 51.28125V45.890625H55.666015625C57.611328125 45.890625 58.619140625 46.93359375 58.619140625 48.57421875C58.619140625 50.19140625 57.611328125 51.28125 55.677734375 51.28125Z"/>
+    </group>
+</vector>

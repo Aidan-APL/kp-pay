@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.KPPay" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/kp_background</item>
+        <item name="android:statusBarColor">@color/kp_background</item>
+        <item name="android:navigationBarColor">@color/kp_background</item>
+    </style>
+</resources>
