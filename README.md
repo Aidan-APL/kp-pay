@@ -1,6 +1,31 @@
-# KP Pay
+<p align="center">
+  <img src="docs/images/icon.png" width="96" alt="KP Pay app icon: a crisp with a bite taken out">
+</p>
 
-**Website:** https://aidan-apl.github.io/kp-pay/
+<h1 align="center">KP Pay</h1>
+
+<p align="center">
+  <strong>See what's left until payday.</strong><br>
+  For iPhone and Android.
+</p>
+
+<p align="center">
+  <a href="https://aidan-apl.github.io/kp-pay/">Website</a> ·
+  <a href="https://github.com/Aidan-APL/kp-pay/releases/download/android-latest/KPPay.apk">Download for Android</a> ·
+  <a href="#put-it-on-your-iphone">Install on iPhone</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/main.png" width="200" alt="Pay period screen: £855 left over until payday, with bills, food and personal payments and their dates">
+  &nbsp;
+  <img src="docs/images/addpayment.png" width="200" alt="Add a payment screen with Food selected">
+  &nbsp;
+  <img src="docs/images/months.png" width="200" alt="All pay periods screen listing what was left over each period">
+  &nbsp;
+  <img src="docs/images/settings.png" width="200" alt="Settings screen with bill reminders and backups">
+</p>
+
+<p align="center"><sub>Screenshots use example figures.</sub></p>
 
 An iPhone and Android app that shows your take-home salary, your outgoing payments
 (Bills, Food, Personal, Other) and how much you have left over until payday.
@@ -42,7 +67,9 @@ There's also an Android version (Android 8 or later) in the `android` folder.
 
 - **Download:** https://github.com/Aidan-APL/kp-pay/releases/download/android-latest/KPPay.apk
   Open it on your Android phone and allow "Install unknown apps" if asked.
-- New versions install over the old one and keep your data.
+- New versions install over the old one and keep your data, because every
+  build is signed with the same KP Pay key (stored as the repository secrets
+  `KPPAY_KEYSTORE_BASE64` and `KPPAY_KEYSTORE_PASSWORD`).
 - GitHub builds a new APK and updates the download whenever the Android code
   changes (Actions › Build APK).
 
