@@ -42,9 +42,7 @@ There's also an Android version (Android 8 or later) in the `android` folder.
 
 - **Download:** https://github.com/Aidan-APL/kp-pay/releases/download/android-latest/KPPay.apk
   Open it on your Android phone and allow "Install unknown apps" if asked.
-- New versions install over the old one and keep your data, because every
-  build is signed with the same KP Pay key (stored as the repository secrets
-  `KPPAY_KEYSTORE_BASE64` and `KPPAY_KEYSTORE_PASSWORD`).
+- New versions install over the old one and keep your data.
 - GitHub builds a new APK and updates the download whenever the Android code
   changes (Actions › Build APK).
 
