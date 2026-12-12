@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KP Pay – see what's left until payday</title>
+<meta name="description" content="KP Pay is a simple iPhone app for your take-home pay, bills, food and personal spending, worked out from one payday to the next.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0E1011;
+    --card: #1A1D1F;
+    --line: #2A2E31;
+    --text: #F2F4F3;
+    --muted: #9BA1A6;
+    --accent: #34C98E;
+    --on-accent: #0B1A14;
+    --hero: #0B6E4F;
+    --soft: #13392B;
+    --soft-text: #8BE8C0;
+    --food: #F0A15E;
+    --personal: #7FA8F0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  a:hover { color: #7FE3B8; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  header.top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 0; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 20px; }
+  .brand img { width: 40px; height: 40px; border-radius: 10px; }
+  nav.links { display: flex; gap: 20px; flex-wrap: wrap; }
+  nav.links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px; }
+  nav.links a:hover { color: var(--text); }
+
+  .hero {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 48px;
+    padding: 48px 0 72px;
+  }
+  .hero-copy { flex: 1 1 420px; min-width: 0; }
+  .hero-copy img.icon { width: 96px; height: 96px; border-radius: 22px; display: block; margin-bottom: 24px; }
+  h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 16px; font-weight: 800; }
+  h1 span { color: var(--accent); }
+  .lead { font-size: 19px; color: #C9CED2; max-width: 34ch; margin: 0 0 28px; }
+  .buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 52px; padding: 0 24px; border-radius: 26px;
+    font-weight: 700; font-size: 16px; text-decoration: none;
+  }
+  .btn.primary { background: var(--accent); color: var(--on-accent); }
+  .btn.primary:hover { background: #4FD9A1; color: var(--on-accent); }
+  .btn.secondary { background: var(--card); color: var(--text); border: 1px solid var(--line); }
+  .btn.secondary:hover { border-color: var(--accent); color: var(--text); }
+  .hero-phone { flex: 0 1 340px; margin: 0 auto; }
+
+  .phone {
+    width: 100%; max-width: 340px; display: block; margin: 0 auto;
+    border-radius: 44px; border: 8px solid #2A2E31;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+  }
+
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.02em; margin: 0 0 12px; line-height: 1.15; }
+  .section-lead { color: var(--muted); font-size: 18px; max-width: 60ch; margin: 0 0 40px; }
+
+  .feature {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 48px;
+    padding: 32px 0;
+  }
+  .feature.flip { flex-direction: row-reverse; }
+  .feature-copy { flex: 1 1 380px; min-width: 0; }
+  .feature-shot { flex: 0 1 300px; margin: 0 auto; }
+  .feature-shot .phone { max-width: 300px; border-radius: 40px; }
+  .tag {
+    display: inline-block; font-size: 13px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--soft-text); background: var(--soft);
+    border-radius: 8px; padding: 4px 10px; margin-bottom: 14px;
+  }
+  .feature h3 { font-size: 28px; margin: 0 0 12px; letter-spacing: -0.01em; line-height: 1.2; }
+  .feature p { color: #C9CED2; font-size: 17px; margin: 0 0 14px; }
+  .feature ul { margin: 0; padding-left: 20px; color: #C9CED2; }
+  .feature li { margin-bottom: 6px; }
+
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;
+  }
+  .card { background: var(--card); border-radius: 20px; padding: 24px; }
+  .card h3 { margin: 0 0 8px; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); }
+  .card svg { margin-bottom: 14px; }
+
+  ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  ol.steps li { counter-increment: step; display: flex; gap: 16px; align-items: flex-start; }
+  ol.steps li::before {
+    content: counter(step); flex: 0 0 32px; height: 32px; border-radius: 16px;
+    background: var(--soft); color: var(--soft-text); font-weight: 800;
+    display: flex; align-items: center; justify-content: center; font-size: 15px;
+  }
+  ol.steps li div { padding-top: 4px; color: #C9CED2; }
+  ol.steps strong { color: var(--text); }
+  .install-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .note { margin-top: 24px; background: var(--soft); color: var(--soft-text); border-radius: 16px; padding: 16px 20px; }
+  code { background: #23272A; border-radius: 6px; padding: 2px 6px; font-size: 0.92em; }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#"><img src="images/icon.png" alt="">KP Pay</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/Aidan-APL/kp-pay">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-copy">
+        <img class="icon" src="images/icon.png" alt="KP Pay app icon: a crisp with a bite taken out">
+        <h1>See what's left <span>until payday.</span></h1>
+        <p class="lead">KP Pay is a simple iPhone app for your take-home pay, bills, food and personal spending, worked out from one payday to the next.</p>
+        <div class="buttons">
+          <a class="btn primary" href="#install">How to install</a>
+          <a class="btn secondary" href="https://github.com/Aidan-APL/kp-pay">View on GitHub</a>
+        </div>
+      </div>
+      <div class="hero-phone">
+        <img class="phone" src="images/main.png" alt="KP Pay showing the 18 Nov to 17 Dec pay period with £855 left over until payday, and bills, food and personal payments with their dates" width="390" height="844">
+      </div>
+    </div>
+  </main>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Built around your payday</h2>
+    <p class="section-lead">Most budgeting apps work in calendar months. KP Pay works the way your money actually does: from the day you get paid to the day before you get paid again.</p>
+
+    <div class="feature">
+      <div class="feature-copy">
+        <span class="tag">This pay period</span>
+        <h3>One number that matters</h3>
+        <p>Open the app and see what's left over until payday, how much is still to come out, and how many days until you're next paid.</p>
+        <ul>
+          <li>Payments grouped into Bills, Food, Personal and Other</li>
+          <li>Each one shows its date: grey once it's gone out, coloured while it's still to come</li>
+          <li>Flick back and forward between pay periods</li>
+        </ul>
+      </div>
+      <div class="feature-shot"><img class="phone" src="images/main.png" alt="The pay period screen" width="390" height="844" loading="lazy"></div>
+    </div>
+
+    <div class="feature flip">
+      <div class="feature-copy">
+        <span class="tag">Add a payment</span>
+        <h3>Set it once, it repeats</h3>
+        <p>Add rent, bills, food shops or personal spending with the day it comes out. Repeating payments carry on into every pay period automatically.</p>
+        <ul>
+          <li>Change a repeating payment from this pay period on, and earlier ones stay as they were</li>
+          <li>Skip a payment for one pay period</li>
+          <li>One-off payments for just this period</li>
+        </ul>
+      </div>
+      <div class="feature-shot"><img class="phone" src="images/addpayment.png" alt="The add a payment screen with Food selected" width="390" height="844" loading="lazy"></div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-copy">
+        <span class="tag">Salary &amp; payday</span>
+        <h3>Your pay, your payday</h3>
+        <p>Enter your take-home pay after tax and the day you get paid. Use it for every pay period from now on, or just one, and see straight away what you'll have left.</p>
+      </div>
+      <div class="feature-shot"><img class="phone" src="images/editsalary.png" alt="The salary and payday screen, paid on the 18th" width="390" height="844" loading="lazy"></div>
+    </div>
+
+    <div class="feature flip">
+      <div class="feature-copy">
+        <span class="tag">All pay periods</span>
+        <h3>See how you're doing</h3>
+        <p>Every pay period in one list, with what was left over each time, your total for the year and your average.</p>
+      </div>
+      <div class="feature-shot"><img class="phone" src="images/months.png" alt="The all pay periods screen listing six pay periods" width="390" height="844" loading="lazy"></div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-copy">
+        <span class="tag">Reminders &amp; backups</span>
+        <h3>Never caught out</h3>
+        <p>Get a heads-up the day before a bill comes out, and a reminder on payday. Back up to a folder in iCloud Drive every week, so your numbers are safe even if the app is deleted.</p>
+      </div>
+      <div class="feature-shot"><img class="phone" src="images/reminderbills.png" alt="A lock screen notification: 2 payments come out tomorrow, rent £850 and council tax £140" width="390" height="844" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <h2>Your money stays on your phone</h2>
+    <p class="section-lead">KP Pay doesn't connect to your bank and doesn't send anything anywhere.</p>
+    <div class="grid">
+      <div class="card">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34C98E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <h3>No account</h3>
+        <p>No sign-up, no login, no email address.</p>
+      </div>
+      <div class="card">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34C98E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+        <h3>Stored on your iPhone</h3>
+        <p>Your salary and payments are saved only on your phone, and in backups you choose to make.</p>
+      </div>
+      <div class="card">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34C98E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+        <h3>No ads or tracking</h3>
+        <p>Nothing is collected, shared or sold.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install it on your iPhone</h2>
+    <p class="section-lead">KP Pay isn't on the App Store, so you install it yourself. Needs iOS 17 or later. Pick whichever way suits you.</p>
+    <div class="install-grid">
+      <div class="card">
+        <h3>With a Mac and Xcode</h3>
+        <ol class="steps">
+          <li><div>Download the code from <a href="https://github.com/Aidan-APL/kp-pay">GitHub</a> (<strong>Code › Download ZIP</strong>) and open <code>KPPay.xcodeproj</code>.</div></li>
+          <li><div>In <strong>Signing &amp; Capabilities</strong>, choose your Apple ID as the Team.</div></li>
+          <li><div>Plug in your iPhone, turn on Developer Mode, and press <strong>Run</strong>.</div></li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>With Sideloadly (no Mac needed)</h3>
+        <ol class="steps">
+          <li><div>Open the <a href="https://github.com/Aidan-APL/kp-pay/actions">Actions</a> tab, pick the latest <strong>Build IPA</strong> run and download <strong>KPPay-ipa</strong>. (You need to be signed in to GitHub.)</div></li>
+          <li><div>Unzip it to get <code>KPPay.ipa</code>.</div></li>
+          <li><div>Open Sideloadly, plug in your iPhone, drag in the IPA, enter your Apple ID and press <strong>Start</strong>.</div></li>
+        </ol>
+      </div>
+    </div>
+    <p class="note">On the iPhone, go to <strong>Settings › General › VPN &amp; Device Management</strong> and trust your Apple ID before opening the app. With a free Apple ID the app needs refreshing every 7 days. Back up first, and your numbers are safe if you ever reinstall. Full steps are in the <a href="https://github.com/Aidan-APL/kp-pay#readme">README</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>KP Pay · Screenshots use example figures.</span>
+    <a href="https://github.com/Aidan-APL/kp-pay">Source code on GitHub</a>
+  </div>
+</footer>
+
+</body>
+</html>
